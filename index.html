@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Be My Valentine 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Trebuchet MS', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #009b3a, #fed100, #000000);
+      background-size: 400% 400%;
+      animation: islandWave 10s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    @keyframes islandWave {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 34px 28px 38px;
+      box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 420px;
+      width: calc(100% - 40px);
+      position: relative;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: #333;
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+      line-height: 1.45;
+    }
+
+    .distance {
+      font-size: 0.95rem;
+      color: #666;
+      margin-bottom: 18px;
+    }
+
+    .hearts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: 22px;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 18px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.75;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.75; }
+      100% { transform: translateY(-520px) scale(1.4); opacity: 0; }
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: #fff;
+    }
+
+    .no {
+      background: #f1f1f1;
+      color: #444;
+      position: relative;
+    }
+
+    .result {
+      display: none;
+      margin-top: 18px;
+      font-size: 1.1rem;
+      color: #ff4d6d;
+    }
+
+    iframe {
+      display: none;
+    }
+
+    .music-note {
+      font-size: 0.85rem;
+      color: #555;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- YouTube Background Music -->
+  <iframe
+    src="https://www.youtube.com/embed/XBTy41Yjz0o?autoplay=1&loop=1&playlist=XBTy41Yjz0o"
+    allow="autoplay"
+  ></iframe>
+  <iframe
+	  id="ytplayer"
+	  src=""
+	  allow="autoplay"
+	  style="display:none;"
+	></iframe>
+
+
+  <div class="card">
+    <div class="hearts" id="hearts"></div>
+
+    <h1>Hey Keeli 💘</h1>
+	<button class="music-btn" onclick="playMusic()">▶ Tap to play our song</button>
+
+    <p>
+      Even with miles between us,<br/>
+      my heart still finds you every time.
+    </p>
+
+    <div class="distance">
+      From Sleepy 🇬🇾 ➝ Keeli 🇯🇲<br/>
+      One love, one heart 💛💚🖤
+    </div>
+
+    <p>
+      So mi haffi ask properly…<br/>
+      Will you be my Valentine? 😌💕
+    </p>
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">Yes 💖</button>
+      <button class="no" id="noBtn">No 🙈</button>
+    </div>
+
+    <div class="result" id="result">
+      Yesss 😍💞<br/>
+      Distance cyan stop real love.<br/>
+      Happy Valentine’s, my heart — Sleepy 💕
+    </div>
+
+    <div class="music-note">
+      🎶 Playing B.B.B – Armani
+    </div>
+
+    <footer>Made with ❤️ & island vibes by Sleepy</footer>
+  </div>
+
+  <script>
+    const hearts = document.getElementById('hearts');
+    const noBtn = document.getElementById('noBtn');
+    const result = document.getElementById('result');
+
+    function spawnHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = Math.random() > 0.5 ? '💖' : '💗';
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+      hearts.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(spawnHeart, 600);
+	
+	function playMusic() {
+  document.getElementById("ytplayer").src =
+    "https://www.youtube.com/watch?v=XBTy41Yjz0o&list=RDXBTy41Yjz0o&start_radio=1";
+			}
+
+
+    function sayYes() {
+      result.style.display = 'block';
+    }
+
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 120 - 60;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+  </script>
+</body>
+</html>
